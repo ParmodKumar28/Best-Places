@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  --ink: #2b1236;
+  --soft: #65506f;
+  --line: #e6dbe9;
+  --wash: #f8f3f9;
+  --pink: #d61f4f;
+  --teal: #0a6e5c; /* open */
+  --shut: #a3122f;
+  --lamp: #ffc933;
+  --gold: #c27a00;
+  --kerb: #bdb2c4;
+  --road: #4a3a55;
+  --shadow: 0 12px 36px #2b123640;
+  --gutter: max(5vw, 18px);
+  --font-sign: "Shrikhand", "Georgia", serif;
+  --font-text: "Anek Latin Variable", "Noto Sans", system-ui, sans-serif;
+}
