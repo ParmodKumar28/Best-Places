@@ -1,0 +1,49 @@
+.surprise .window {
+  --lot: 210px;
+  overflow: hidden;
+  padding-top: 40px;
+  border-bottom: 12px solid var(--kerb);
+  background: linear-gradient(var(--top), var(--low));
+}
+.surprise ul {
+  display: flex;
+  margin-left: calc(50% - var(--lot) / 2);
+  transform: translateX(calc(var(--lot) * var(--passed) * -1));
+  animation: stroll 2.8s cubic-bezier(0.15, 0.7, 0.15, 1) backwards;
+}
+.surprise li {
+  flex: 0 0 var(--lot);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.surprise .winner {
+  z-index: 1;
+  transform: scale(1.09);
+}
+.surprise .result {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+}
+.surprise .result p {
+  min-height: 1.5em;
+  color: var(--soft);
+}
+.surprise .actions {
+  justify-content: center;
+}
+.surprise [inert] {
+  opacity: 0.6;
+}
+@keyframes stroll {
+  from {
+    transform: none;
+  }
+}
+@media (max-width: 680px) {
+  .surprise .window {
+    --lot: 170px;
+  }
+}

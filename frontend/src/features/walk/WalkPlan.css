@@ -1,0 +1,145 @@
+.walk-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: 40px;
+}
+.walk-plan .map-box {
+  position: sticky;
+  top: 20px;
+  height: min(640px, 80vh);
+}
+.walk-plan ol {
+  margin: 22px 0 28px;
+}
+.notice {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdeac0;
+  font-weight: 600;
+}
+.stop-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stop-time {
+  display: grid;
+  flex: 0 0 54px;
+  justify-items: center;
+  gap: 8px;
+}
+.stop-time time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stop-row > a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+.stop-row > a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stop-row small {
+  display: block;
+}
+.stop-front {
+  flex: none;
+  width: 104px;
+  padding-top: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(var(--top), var(--low));
+}
+.stop-state {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.stop-state.open {
+  color: var(--teal);
+}
+.stop-state.closed {
+  color: var(--shut);
+}
+.leg-note {
+  margin-left: 26px;
+  padding: 14px 0 14px 42px;
+  border-left: 3px dotted var(--pink);
+  color: var(--soft);
+  font-size: 15px;
+}
+.stop-controls {
+  display: flex;
+  flex: none;
+}
+.stop-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+}
+.stop-controls button:hover:not(:disabled) {
+  background: #efe6f1;
+}
+.stop-controls button:disabled {
+  opacity: 0.25;
+}
+.plan-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 22px;
+}
+.plan-settings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.plan-settings :is(input, select) {
+  width: auto;
+}
+@media (max-width: 900px) {
+  .walk-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .walk-plan .map-box {
+    position: relative;
+    top: 0;
+    height: 380px;
+  }
+}
+@media (max-width: 680px) {
+  .stop-row {
+    gap: 10px;
+  }
+  .stop-row > a {
+    gap: 12px;
+  }
+  .stop-front {
+    width: 74px;
+  }
+  .stop-time {
+    flex-basis: 46px;
+  }
+  .leg-note {
+    margin-left: 22px;
+    padding-left: 32px;
+  }
+  .stop-controls {
+    flex-direction: column;
+  }
+  .stop-controls button {
+    height: 36px;
+  }
+}
