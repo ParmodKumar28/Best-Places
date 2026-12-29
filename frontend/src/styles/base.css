@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.5 var(--font-text);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2 {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: clamp(36px, 5vw, 56px);
+}
+h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+}
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+img,
+svg {
+  max-width: 100%;
+}
+.icon {
+  flex: none;
+}
+small {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Shared by several drawings */
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+/* Moving between pages: the shopfront you clicked grows into the next page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+::view-transition-group(front) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

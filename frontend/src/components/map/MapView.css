@@ -1,0 +1,15 @@
+.map-box :focus-visible {
+  border-radius: 0;
+}
+.stop-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font: 700 16px/1 var(--font-text);
+  box-shadow: 0 0 0 3px #fff;
+}

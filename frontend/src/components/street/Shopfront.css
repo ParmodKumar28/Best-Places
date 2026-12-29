@@ -1,0 +1,58 @@
+.shopfront {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.shopfront .shutter {
+  transform-origin: 0 158px;
+  transform: scaleY(0);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.shopfront.closed .shutter {
+  transform: none;
+}
+.shopfront .awning {
+  transform-origin: 0 141px;
+}
+.shopfront .door {
+  transform-origin: 137px 0;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+a:hover .shopfront.open .door {
+  transform: scaleX(0.62) skewY(5deg);
+}
+.shopfront .doorsign {
+  font-family: var(--font-text);
+  transform-origin: 158px 181px;
+  animation: sway 4s ease-in-out infinite;
+}
+.shopfront .steam {
+  animation: steam 2.6s ease-in-out infinite;
+}
+.shopfront .glint {
+  animation: twinkle 2.4s infinite;
+}
+.shopfront.closed :is(.steam, .glint) {
+  animation: none;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: none;
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-3px);
+  }
+}

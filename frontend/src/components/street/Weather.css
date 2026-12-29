@@ -1,0 +1,43 @@
+.rain,
+.snow,
+.fog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.rain i,
+.snow i {
+  position: absolute;
+  top: -40px;
+  animation: fall 1s linear infinite;
+}
+.rain i {
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: #ffffff8c;
+}
+.snow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation-timing-function: ease-in-out;
+  animation-duration: 6s !important; /* slower than the rain set in Weather.jsx */
+}
+.snow i:nth-child(3n) {
+  animation-duration: 8s !important;
+  width: 5px;
+  height: 5px;
+}
+.snow i:nth-child(4n) {
+  animation-duration: 5s !important;
+}
+.fog {
+  background: linear-gradient(transparent 10%, #ffffff80 45%, #ffffff33 70%, #ffffffa6);
+}
+@keyframes fall {
+  to {
+    transform: translate(-60px, 620px);
+  }
+}

@@ -1,114 +1,111 @@
 # Best Places
 
-An admin panel for building a directory of the best shops in a city. Admins can add shops with photos, ratings and map locations, then update or remove them.
+Land in a new city, pick it, and walk its streets. Best Places shows the shops, cafés, sweet counters and markets of any city in the world as rows of drawn shopfronts. If the lights are on, the place is open.
 
-Built with the MERN stack: MongoDB, Express, React and Node.js.
+![Home page](docs/screenshots/site-home.png)
 
-![List of shops](docs/screenshots/shops.png)
+## What it does
 
-## Features
+- **Any city, straight away.** Places come from OpenStreetMap the first time someone opens a city, then stay saved for 30 days.
+- **Open or shut at a glance.** Windows light up and shutters come down using the city's own local time. The sky changes too, and it rains there when it's raining.
+- **Any time of day.** Slide the clock to see what will be open this evening.
+- **Find the right one.** Pick a mood such as "Breakfast" or "Up late", filter by kind, skip the chains, or sort by what's nearest to you. Switch between the street and a map.
+- **Surprise me.** The street rolls past and stops at a place for you.
+- **My walk.** Save places and get a plan with arrival times, in an order that avoids shut doors. Change the order, open it in Google Maps, or send it to a friend as a link.
+- **Add your own.** Drop a pin, set the hours, upload up to 5 photos, and watch the shopfront appear as you type.
+- **Photos and reviews.** Visitors can add both. Nobody can review a place they added.
 
-- Register and log in as an admin
-- Add shops with up to 5 photos, a star rating, category, address and map location
-- View, update and delete the shops you added
-- Open a shop's location in Google Maps
-- Profile page with your picture and all your shops
+| A city                                                         | A place                                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Lisbon as the sun goes down](docs/screenshots/site-city.png) | ![A restaurant in Istanbul in the rain](docs/screenshots/site-place.png) |
+| **My walk**                                                    | **Add a place**                                                          |
+| ![A walk with five stops](docs/screenshots/site-walk.png)      | ![The form with its live shopfront](docs/screenshots/site-add.png)       |
 
-## Screenshots
+## Run it
 
-| Home | Add a shop |
-| --- | --- |
-| ![Home page](docs/screenshots/home.png) | ![Add a shop](docs/screenshots/add-shop.png) |
-| **Shop details** | **Profile** |
-| ![Shop details](docs/screenshots/details.png) | ![Profile page](docs/screenshots/profile.png) |
+You need [Node.js](https://nodejs.org/) 22 or newer, and two terminals.
 
-## Tech Stack
-
-| Area | Tools |
-| --- | --- |
-| Admin panel | React, Vite, Tailwind CSS, React Router, Axios |
-| Backend | Node.js, Express |
-| Database | MongoDB, Mongoose |
-| Login | JSON Web Tokens, bcrypt |
-| Image upload | Multer |
-
-## Getting Started
-
-You need [Node.js](https://nodejs.org/) and a MongoDB database (local or [Atlas](https://www.mongodb.com/atlas)).
-
-**1. Clone the project**
-
-```bash
-git clone https://github.com/ParmodKumar28/Best-Places.git
-cd Best-Places
-```
-
-**2. Set up the backend**
+**1. Start the API.** This uses a database on your own computer, with nothing to set up (it downloads MongoDB the first time):
 
 ```bash
 cd backend
 npm install
-mkdir uploads
+npm run dev:local
 ```
 
-The `uploads` folder stores shop photos. Next, create a `.env` file inside `backend`. Keep the port as 8000, because the admin panel uses it:
+To use your own MongoDB or Atlas database instead, copy `.env.example` to `.env`, fill it in, and run `npm run dev`.
 
-```env
-PORT=8000
-DB=mongodb://127.0.0.1:27017/best-places
-JWT_SECRET=any-long-random-text
-```
-
-Start it with:
+**2. Start the website:**
 
 ```bash
-npm start
-```
-
-**3. Start the admin panel** (in a second terminal, from the project folder)
-
-```bash
-cd "admin panel"
+cd frontend
 npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** and register an account to begin.
+Open the address it prints, usually **http://localhost:5173**.
 
-## API Endpoints
+**Before you commit,** run `npm run lint` and `npm test` in the folder you changed. The tests never touch your real database.
 
-🔒 needs a login token in the `auth-token` header. 🛡️ also needs an admin account.
+**Putting it online:** run `npm run build` in `frontend`, then `npm start` in `backend`. That one server hosts both the website and the API. Set `APP_CONTACT` in `.env` to your site's address first, and keep the `backend/uploads` folder on a disk that is not wiped between deploys.
 
-| Method | Route | What it does |
-| --- | --- | --- |
-| POST | `/api/users/register` | Create an account |
-| POST | `/api/users/login` | Log in and get a token |
-| GET | `/api/users/profile` 🔒 | View your profile |
-| PUT | `/api/users/profile/picture` 🔒 | Change your profile picture |
-| GET | `/api/shops` 🔒 | Get all shops |
-| GET | `/api/shops/:id` 🔒 | Get one shop |
-| GET | `/api/shops/admin/:adminId` 🛡️ | Get shops added by an admin |
-| POST | `/api/shops` 🛡️ | Add a shop |
-| PUT | `/api/shops/:id` 🛡️ | Update a shop |
-| DELETE | `/api/shops/:id` 🛡️ | Delete a shop |
+## Built with
 
-## Project Structure
+| Part      | Tools                                                                                          |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| Website   | React, React Router, Vite, MapLibre, plain CSS and SVG                                         |
+| API       | Node.js, Express, MongoDB, Mongoose                                                            |
+| Sign in   | JSON Web Tokens, bcrypt                                                                        |
+| Free data | OpenStreetMap (places), Open-Meteo (city search, weather), Photon (near me), OpenFreeMap (map) |
+
+## API
+
+🔒 needs a token in the `auth-token` header.
+
+| Method       | Route                                     | What it does                              |
+| ------------ | ----------------------------------------- | ----------------------------------------- |
+| GET          | `/api/cities/search?q=`                   | Find a city by name                       |
+| GET          | `/api/cities/near?lat=&lng=`              | Find the city around a position           |
+| GET          | `/api/cities/:id/places`                  | A city and its places                     |
+| GET          | `/api/cities/:id/weather`                 | The weather there now                     |
+| GET          | `/api/places/:id`                         | One place with its reviews                |
+| GET          | `/api/places?ids=`                        | Several places at once, for a shared walk |
+| GET          | `/api/places/mine` 🔒                     | Places you added                          |
+| POST         | `/api/places` 🔒                          | Add a place                               |
+| PUT, DELETE  | `/api/places/:id` 🔒                      | Change or remove a place you added        |
+| POST         | `/api/places/:id/photos` 🔒               | Add photos as a visitor                   |
+| DELETE       | `/api/places/:id/photos/:photoId` 🔒      | Remove a photo                            |
+| POST, DELETE | `/api/places/:id/reviews` 🔒              | Write or remove your review               |
+| POST         | `/api/users/register`, `/api/users/login` | Create an account, sign in                |
+| GET, PUT     | `/api/users/profile` 🔒                   | View or change your account               |
+
+## Folders
 
 ```text
 Best-Places/
-├── admin panel/           # React app
-│   └── src/
-│       ├── components/    # Login, header and shop forms
-│       ├── pages/         # Home, shops, profile and more
-│       └── services/      # Backend address
-└── backend/               # REST API
-    ├── db/                # Database connection
-    ├── src/
-    │   ├── features/      # users and shop
-    │   ├── middleware/    # Login check, image upload, errors
-    │   └── utils/         # Error class
-    └── index.js           # Starts the server
+├── frontend/src/
+│   ├── app/          # Routes, navigation, footer, error pages
+│   ├── pages/        # One folder per page. Pages join features together
+│   ├── features/     # cities, places, reviews, walk
+│   ├── components/   # Shared pieces: shopfront drawings, sky, map, modal
+│   ├── hooks/        # Shared React hooks
+│   ├── lib/          # Plain functions: opening hours, distances, requests
+│   └── styles/       # Colours, type and controls used everywhere
+└── backend/src/
+    ├── features/     # cities, places, reviews, users
+    ├── integrations/ # OpenStreetMap, city search, weather
+    ├── middleware/   # Sign-in check, uploads, limits, errors
+    ├── config/       # Settings and database connection
+    └── utils/
 ```
+
+**On the website,** a folder may only import from the ones below it in that list, and features never import each other. `npm run lint` in `frontend` checks this.
+
+**In the API,** each feature has the same files: `routes` → `controller` → `service` → `model`. To add a feature, copy that shape into a new folder and mount its routes in `backend/src/app.js`.
+
+## Credits
+
+Place data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License. City data from [GeoNames](https://www.geonames.org/). [Weather data by Open-Meteo.com](https://open-meteo.com/).
 
 ## Author
 

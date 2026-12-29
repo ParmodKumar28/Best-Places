@@ -1,0 +1,45 @@
+.doorstep > .band {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+  min-height: 640px;
+}
+.card {
+  align-self: center;
+  margin-block: 40px;
+  padding: 30px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+}
+.card h1 {
+  font-size: 36px;
+}
+.card .btn {
+  width: 100%;
+  margin-top: 22px;
+}
+.card .text-btn {
+  width: 100%;
+  margin-top: 6px;
+}
+.my-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .doorstep > .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doorstep .shop-row {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  .card {
+    margin-block: 32px 0;
+  }
+}

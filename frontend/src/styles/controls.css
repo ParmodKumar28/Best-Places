@@ -1,0 +1,205 @@
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.primary {
+  background: var(--pink);
+  color: #fff;
+}
+.btn.primary:hover {
+  background: #b9143f;
+}
+.btn.primary small {
+  color: #ffe3ea;
+}
+.btn.saved {
+  background: var(--teal);
+  color: #fff;
+}
+.btn.light {
+  background: #fff;
+  color: var(--ink);
+}
+.btn.light:hover {
+  background: #f4ecf6;
+}
+.btn.quiet {
+  background: #efe6f1;
+}
+.btn.quiet:hover {
+  background: #e4d7e8;
+}
+.btn.danger {
+  background: var(--shut);
+  color: #fff;
+}
+.text-btn {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px #2b123640;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.round-btn:hover {
+  transform: scale(1.1);
+}
+.round-btn.saved {
+  background: var(--teal);
+  color: #fff;
+  animation: pop 0.35s;
+}
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.chip:hover {
+  background: var(--wash);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.chip[aria-pressed="true"] small {
+  color: #dccbe3;
+}
+.chip.lamp[aria-pressed="true"] {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  color: var(--ink);
+}
+
+/* Fields */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.field:focus-within {
+  border-color: var(--ink);
+}
+.field input {
+  flex: 1;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  outline: none;
+}
+form label,
+.label,
+legend {
+  display: block;
+  margin: 22px 0 6px;
+  padding: 0;
+  font-weight: 700;
+}
+form > fieldset {
+  margin-top: 22px;
+}
+form > fieldset > legend {
+  margin-top: 0;
+}
+form > input,
+form textarea,
+.pair input,
+fieldset > input,
+.times input,
+.plan-settings input,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background-color: #fff;
+}
+select {
+  padding-right: 38px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1236' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+}
+form textarea {
+  resize: vertical;
+}
+form > .btn {
+  margin-top: 26px;
+}
+.error {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fde6eb;
+  color: #8c0f2c;
+  font-weight: 600;
+}
+
+/* Ratings */
+.rating {
+  font-weight: 700;
+}
+.rating i {
+  color: var(--gold);
+  font-style: normal;
+}
+.stars {
+  background: linear-gradient(90deg, var(--gold) var(--fill), #d9cfdd var(--fill));
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+  letter-spacing: 1px;
+  line-height: 1;
+}

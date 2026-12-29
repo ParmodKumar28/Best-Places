@@ -1,0 +1,153 @@
+/* The colours follow the local time. A street uses the same classes for its strip of sky. */
+.day {
+  --top: #8bd3ee;
+  --low: #e3f6f4;
+  --on: #2b1236;
+  --far: #c4e6ee;
+  --near: #a5d5e2;
+  --orb: #ffd84f;
+}
+.dawn {
+  --top: #f7a8a8;
+  --low: #ffe9cd;
+  --on: #2b1236;
+  --far: #fbd2c4;
+  --near: #f3b7b2;
+  --orb: #fff1b8;
+}
+.dusk {
+  --top: #54307f;
+  --low: #f28a6c;
+  --on: #fff;
+  --far: #c56b7e;
+  --near: #97507f;
+  --orb: #ffd27a;
+}
+.night {
+  --top: #140a2c;
+  --low: #43256b;
+  --on: #fff;
+  --far: #35205c;
+  --near: #281648;
+  --orb: #fff3cf;
+}
+.day.overcast {
+  --top: #9db4c0;
+  --low: #e4eaea;
+  --far: #c5d2d7;
+  --near: #adbfc7;
+  --orb: #f3ecd0;
+}
+.dawn.overcast {
+  --top: #b9a3ae;
+  --low: #eadfd8;
+  --far: #d9c6c6;
+  --near: #c7b0b5;
+}
+.dusk.overcast {
+  --top: #453a5e;
+  --low: #a87f86;
+  --far: #8a6a7e;
+  --near: #6d5272;
+}
+.night.overcast {
+  --top: #1a1530;
+  --low: #3f3558;
+  --far: #35294f;
+  --near: #281f41;
+}
+
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--on);
+  background: linear-gradient(var(--top), var(--low));
+}
+.heavens {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  top: 34px;
+  right: 9%;
+  width: clamp(60px, 9vw, 120px);
+  color: var(--orb);
+}
+:is(.dusk, .dawn) .orb {
+  top: 44%;
+}
+.overcast .orb {
+  opacity: 0.45;
+}
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3.5s infinite;
+}
+.cloud {
+  position: absolute;
+  width: 150px;
+  opacity: 0.75;
+  animation: drift 90s linear infinite;
+}
+.cloud.c0 {
+  top: 9%;
+  left: 52%;
+}
+.cloud.c1 {
+  top: 27%;
+  left: 78%;
+  width: 100px;
+  animation-duration: 130s;
+}
+.cloud.c2 {
+  top: 5%;
+  left: 14%;
+  width: 90px;
+  animation-duration: 110s;
+  opacity: 0.5;
+}
+.overcast .cloud {
+  width: 260px;
+}
+.dusk .cloud {
+  opacity: 0.22;
+}
+.night .cloud {
+  opacity: 0.12;
+}
+.skyline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+}
+.skyline.back {
+  bottom: 44px;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-90px);
+  }
+}
+@media (max-width: 680px) {
+  .cloud {
+    opacity: 0.4;
+  }
+  .orb {
+    top: 16px;
+  }
+}
