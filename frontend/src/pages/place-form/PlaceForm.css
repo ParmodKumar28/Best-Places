@@ -1,0 +1,133 @@
+.place-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(24px, 6vw, 88px);
+}
+.place-form aside {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 14px;
+  align-self: start;
+}
+.preview {
+  padding-top: 60px;
+  border-radius: 22px;
+}
+.preview .shopfront {
+  width: 78%;
+}
+.kind-picker,
+.days,
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kind-picker input {
+  position: absolute;
+  opacity: 0;
+}
+.kind-picker label {
+  margin: 0;
+  padding: 9px 15px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kind-picker label:hover {
+  background: var(--wash);
+}
+.kind-picker :checked + label {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.kind-picker :focus-visible + label {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+.days {
+  margin: 12px 0;
+}
+.times {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.times input {
+  width: 150px;
+}
+.written-hours {
+  margin: 12px 0 6px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.thumbnails span {
+  position: relative;
+}
+.thumbnails img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.thumbnails button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+.thumbnails label {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 110px;
+  height: 110px;
+  margin: 0;
+  border: 2px dashed #b9a6c1;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.thumbnails label:hover {
+  background: var(--wash);
+}
+.thumbnails label:focus-within {
+  outline: 3px solid var(--pink);
+}
+.thumbnails input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+@media (max-width: 900px) {
+  .place-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .place-form aside {
+    position: static;
+    order: -1;
+  }
+  .preview .shopfront {
+    width: min(230px, 60%);
+  }
+}
+@media (max-width: 680px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

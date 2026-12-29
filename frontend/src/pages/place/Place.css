@@ -1,0 +1,152 @@
+.place-header > .band {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+}
+.place-front {
+  padding-top: 48px;
+}
+.place-header .words {
+  align-self: center;
+  padding-block: 40px 64px;
+}
+.place-header h1 {
+  margin: 8px 0;
+}
+.place-header p {
+  font-size: 19px;
+}
+.place-header .local-name {
+  font-size: 22px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.place-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.place-state > b {
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.place-state > b.open {
+  background: var(--lamp);
+}
+.place-state .rating :is(i, small) {
+  color: inherit;
+}
+.place-header .actions {
+  margin-top: 22px;
+}
+.place-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  padding-block: clamp(32px, 4vw, 56px);
+}
+.place-body .map-box {
+  position: sticky;
+  top: 20px;
+  height: min(620px, 80vh);
+}
+.place-body h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+.about {
+  margin-bottom: 28px;
+  font-size: 20px;
+  white-space: pre-line;
+}
+.place-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.place-body :is(th, td) {
+  padding: 8px 12px;
+  font-weight: 400;
+  text-align: left;
+}
+.place-body td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.today :is(th, td) {
+  background: #fdeac0;
+  font-weight: 700;
+}
+.today th {
+  border-radius: 10px 0 0 10px;
+}
+.today td {
+  border-radius: 0 10px 10px 0;
+}
+.contact {
+  margin-top: 20px;
+}
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.contact a {
+  overflow-wrap: anywhere;
+}
+.owner-actions {
+  margin-top: 24px;
+}
+.neighbours h2 {
+  margin-bottom: 18px;
+}
+.neighbours .street {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .place-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .place-body .map-box {
+    position: relative;
+    top: 0;
+    height: 380px;
+  }
+  .neighbours .street {
+    display: flex;
+    overflow-x: auto;
+  }
+  .neighbours .lot {
+    flex: 0 0 200px;
+  }
+}
+@media (max-width: 680px) {
+  .place-header > .band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .place-header .words {
+    order: -1;
+    padding-block: 18px 0;
+  }
+  .place-front {
+    width: 100%;
+    max-width: 300px;
+    margin-inline: auto;
+    padding-top: 44px;
+  }
+}
