@@ -1,0 +1,49 @@
+.time-slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.time-slider output {
+  min-width: 2.9em;
+  font: 400 30px/1 var(--font-sign);
+}
+.time-slider input {
+  flex: 1;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  appearance: none;
+  cursor: pointer;
+  /* A day in one strip: night, dawn, day, dusk, night */
+  background: linear-gradient(
+    90deg,
+    #1b0f38 18%,
+    #f7a8a8 26%,
+    #8bd3ee 34%,
+    #8bd3ee 68%,
+    #f28a6c 77%,
+    #1b0f38 86%
+  );
+  box-shadow: inset 0 0 0 2px #ffffff59;
+}
+.time-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 2px 8px #2b123680;
+}
+.time-slider input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.time-slider input:focus-visible {
+  outline-offset: 5px;
+  border-radius: 14px;
+}
